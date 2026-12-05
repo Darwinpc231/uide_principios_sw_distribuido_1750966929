@@ -1,0 +1,34 @@
+plugins {
+    id 'java'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.json:json:20240303'
+}
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
+
+tasks.register('runServer', JavaExec) {
+    group = 'application'
+    description = 'Ejecuta el servidor UDP'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'udp.UdpServer'
+    args = [project.findProperty('port') ?: '8080']
+}
+
+tasks.register('runClient', JavaExec) {
+    group = 'application'
+    description = 'Ejecuta el cliente UDP'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'udp.UdpClient'
+    args = [
+        project.findProperty('host') ?: 'localhost',
+        project.findProperty('port') ?: '8080'
+    ]
+}

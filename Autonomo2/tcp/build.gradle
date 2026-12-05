@@ -1,0 +1,32 @@
+plugins {
+    id 'java'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.json:json:20240303'
+}
+
+tasks.register('runServer', JavaExec) {
+    group = 'application'
+    description = 'Ejecuta el servidor TCP del juego'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'tcp.TcpServer'
+    args = [project.findProperty('port') ?: '8080']
+}
+
+tasks.register('runClient', JavaExec) {
+    group = 'application'
+    description = 'Ejecuta el cliente TCP con interfaz grafica'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'tcp.ClientGui'
+    args = [
+        project.findProperty('host') ?: 'localhost',
+        project.findProperty('port') ?: '8080'
+    ]
+}
+
+tasks.withType(JavaCompile) { options.encoding = 'UTF-8' }
